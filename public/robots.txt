@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Exclude checkout and account paths
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /account
+
+Sitemap: https://clubhouse-apothecary.pages.dev/sitemap.xml
