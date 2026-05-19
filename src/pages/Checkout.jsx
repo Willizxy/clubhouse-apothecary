@@ -26,7 +26,7 @@ export default function Checkout() {
     return (
       <div className="pt-40 pb-24 text-center">
         <h1 className="font-serif text-3xl mb-8">Your bag is empty.</h1>
-        <Link to="/shop" className="text-sm tracking-widest uppercase border-b border-zinc-950 pb-1">Return to Shop</Link>
+        <Link to="/shop" className="text-sm tracking-widest uppercase border-b border-brand-black pb-1 hover:text-brand-gold transition-colors">Return to Shop</Link>
       </div>
     );
   }
@@ -105,124 +105,127 @@ export default function Checkout() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-24">
         {/* Checkout Form */}
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <Link to="/shop" className="inline-flex items-center gap-2 text-[10px] tracking-widest uppercase font-bold text-zinc-400 hover:text-zinc-950 transition-colors mb-12 group">
+          <Link to="/shop" className="inline-flex items-center gap-2 text-[10px] tracking-widest uppercase font-bold text-zinc-400 hover:text-brand-gold transition-colors mb-12 group">
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Shop
           </Link>
-          <h1 className="font-serif text-4xl mb-12">Checkout</h1>
+          <h1 className="font-serif text-5xl mb-12 text-brand-black">Checkout</h1>
 
           <form onSubmit={handleSubmit} className="space-y-12">
             <section>
-              <h2 className="text-[10px] uppercase tracking-[0.4em] font-bold text-zinc-400 mb-8 border-b border-zinc-100 pb-4">1. Shipping Details</h2>
+              <h2 className="text-[10px] uppercase tracking-[0.4em] font-bold text-brand-gold mb-8 border-b border-zinc-100 pb-4">1. Shipping Details</h2>
               <div className="space-y-6">
-                <input type="text" name="name" placeholder="Full Name" required value={formData.name} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-4 text-sm focus:outline-none focus:border-zinc-300" />
-                <input type="email" name="email" placeholder="Email Address" required value={formData.email} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-4 text-sm focus:outline-none focus:border-zinc-300" />
-                <input type="text" name="address" placeholder="Shipping Address" required value={formData.address} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-4 text-sm focus:outline-none focus:border-zinc-300" />
+                <input type="text" name="name" placeholder="Full Name" required value={formData.name} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-5 text-sm focus:outline-none focus:border-brand-gold transition-colors" />
+                <input type="email" name="email" placeholder="Email Address" required value={formData.email} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-5 text-sm focus:outline-none focus:border-brand-gold transition-colors" />
+                <input type="text" name="address" placeholder="Shipping Address" required value={formData.address} onChange={handleChange} className="w-full bg-zinc-50 border border-zinc-100 p-5 text-sm focus:outline-none focus:border-brand-gold transition-colors" />
                 <div className="grid grid-cols-2 gap-6">
-                  <input type="text" name="city" placeholder="City" required value={formData.city} onChange={handleChange} className="bg-zinc-50 border border-zinc-100 p-4 text-sm focus:outline-none focus:border-zinc-300" />
-                  <input type="text" name="zip" placeholder="Postcode" required value={formData.zip} onChange={handleChange} className="bg-zinc-50 border border-zinc-100 p-4 text-sm focus:outline-none focus:border-zinc-300" />
+                  <input type="text" name="city" placeholder="City" required value={formData.city} onChange={handleChange} className="bg-zinc-50 border border-zinc-100 p-5 text-sm focus:outline-none focus:border-brand-gold transition-colors" />
+                  <input type="text" name="zip" placeholder="Postcode" required value={formData.zip} onChange={handleChange} className="bg-zinc-50 border border-zinc-100 p-5 text-sm focus:outline-none focus:border-brand-gold transition-colors" />
                 </div>
               </div>
             </section>
 
             <section>
-              <h2 className="text-[10px] uppercase tracking-[0.4em] font-bold text-zinc-400 mb-8 border-b border-zinc-100 pb-4">2. (Mock) Payment</h2>
-              <div className="bg-zinc-50 p-8 rounded-sm border border-zinc-100 border-dashed text-center">
-                <CreditCard size={32} className="mx-auto mb-4 text-zinc-300" strokeWidth={1} />
-                <p className="text-sm text-zinc-500 font-light mb-2">This is a simulated checkout.</p>
-                <p className="text-[10px] tracking-widest uppercase font-bold text-zinc-400">No payment will be processed</p>
+              <h2 className="text-[10px] uppercase tracking-[0.4em] font-bold text-brand-gold mb-8 border-b border-zinc-100 pb-4">2. (Mock) Payment</h2>
+              <div className="bg-brand-green-deep/5 p-12 rounded-sm border-2 border-dashed border-brand-gold/20 text-center">
+                <CreditCard size={40} className="mx-auto mb-4 text-brand-gold/60" strokeWidth={1} />
+                <p className="text-sm text-brand-black font-medium mb-2">Simulated Secure Checkout</p>
+                <p className="text-[9px] tracking-widest uppercase font-bold text-zinc-400">No payment will be processed in prototype mode</p>
               </div>
             </section>
 
-            <button disabled={isSubmitting} className="w-full bg-zinc-950 text-white py-6 uppercase tracking-[0.3em] text-xs font-bold hover:bg-zinc-800 transition-colors disabled:opacity-50 flex items-center justify-center gap-3">
-              <Lock size={16} /> {isSubmitting ? 'Processing...' : 'Securely Place Order'}
+            <button disabled={isSubmitting} className="w-full bg-brand-green-deep text-brand-gold py-6 uppercase tracking-[0.3em] text-xs font-bold hover:bg-brand-black transition-all duration-500 disabled:opacity-50 flex items-center justify-center gap-3 shadow-2xl border border-brand-gold/20">
+              <Lock size={16} /> {isSubmitting ? 'Validating...' : 'Confirm Order'}
             </button>
           </form>
         </motion.div>
 
         {/* Order Summary */}
-        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-zinc-50 p-12 rounded-sm h-fit lg:sticky lg:top-32">
-          <h2 className="font-serif text-3xl mb-8">Summary</h2>
+        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-zinc-50 p-12 rounded-sm h-fit lg:sticky lg:top-32 border border-zinc-100 shadow-xl shadow-zinc-200/50">
+          <h2 className="font-serif text-3xl mb-8 border-b border-zinc-200 pb-6">Your Kit Bag</h2>
           <div className="space-y-6 mb-12">
             {items.map((item) => (
               <div key={item.cartId} className="flex justify-between items-center text-sm">
                 <div className="flex gap-4 items-center">
-                  <span className="w-6 h-6 bg-zinc-950 text-white text-[10px] flex items-center justify-center rounded-full font-bold">{item.quantity}</span>
-                  <span className="text-zinc-600">{item.name}</span>
+                  <span className="w-6 h-6 bg-brand-green-deep text-brand-gold text-[10px] flex items-center justify-center rounded-full font-bold border border-brand-gold/20">{item.quantity}</span>
+                  <span className="text-brand-black font-medium">{item.name}</span>
                 </div>
-                <span className="font-serif">£{item.price * item.quantity}</span>
+                <span className="font-serif font-bold text-lg text-brand-black">£{item.price * item.quantity}</span>
               </div>
             ))}
           </div>
 
           {/* Promo & Referral Section */}
-          <div className="space-y-4 mb-8">
+          <div className="space-y-4 mb-12">
             <div className="flex gap-4">
               <div className="relative flex-grow">
-                <Tag className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-300" size={14} />
+                <Tag className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold" size={14} />
                 <input 
                   type="text" 
                   placeholder="PROMO CODE" 
                   value={promoCode}
                   onChange={e => setPromoCode(e.target.value.toUpperCase())}
                   disabled={activeDiscount}
-                  className="w-full bg-white border border-zinc-200 pl-10 pr-4 py-3 text-[10px] font-bold tracking-widest focus:outline-none focus:border-zinc-950 disabled:opacity-50" 
+                  className="w-full bg-white border border-zinc-200 pl-10 pr-4 py-4 text-[10px] font-bold tracking-widest focus:outline-none focus:border-brand-gold disabled:opacity-50" 
                 />
               </div>
               <button 
                 onClick={activeDiscount ? () => { setActiveDiscount(null); setPromoCode(''); } : applyPromo}
                 disabled={isApplyingPromo}
-                className="bg-zinc-950 text-white px-6 text-[9px] font-bold uppercase tracking-widest hover:bg-zinc-800 transition-colors"
+                className="bg-brand-green-deep text-brand-gold px-8 text-[9px] font-bold uppercase tracking-widest hover:bg-brand-black transition-all border border-brand-gold/20"
               >
                 {isApplyingPromo ? '...' : (activeDiscount ? 'Remove' : 'Apply')}
               </button>
             </div>
 
             <div className="relative">
-              <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-300" size={14} />
+              <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold" size={14} />
               <input 
                 type="text" 
                 placeholder="TEAMMATE REFERRAL CODE" 
                 value={referralCode}
                 onChange={e => setReferralCode(e.target.value.toUpperCase())}
-                className="w-full bg-white border border-zinc-200 pl-10 pr-4 py-3 text-[10px] font-bold tracking-widest focus:outline-none focus:border-zinc-950" 
+                className="w-full bg-white border border-zinc-200 pl-10 pr-4 py-4 text-[10px] font-bold tracking-widest focus:outline-none focus:border-brand-gold" 
               />
             </div>
 
             <AnimatePresence>
               {activeDiscount && (
-                <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-[#7b9380] text-[9px] font-bold tracking-widest uppercase mt-4 flex items-center gap-2">
-                  <Tag size={10}/> Promo {activeDiscount.code} Applied: {activeDiscount.type === 'percent' ? `${activeDiscount.value}% off` : `£${activeDiscount.value} off`}
-                </motion.p>
+                <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="bg-brand-gold/10 border border-brand-gold/30 p-4 flex items-center justify-between">
+                  <p className="text-brand-gold text-[9px] font-bold tracking-widest uppercase flex items-center gap-2">
+                    <Tag size={10}/> Promo {activeDiscount.code} Active
+                  </p>
+                  <span className="text-brand-gold text-[10px] font-bold">{activeDiscount.type === 'percent' ? `-${activeDiscount.value}%` : `-£${activeDiscount.value}`}</span>
+                </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <div className="border-t border-zinc-200 pt-6 space-y-4">
+          <div className="border-t-2 border-zinc-200 pt-8 space-y-6">
             <div className="flex justify-between text-sm">
-              <span className="text-zinc-400 uppercase tracking-widest font-bold text-[10px]">Subtotal</span>
-              <span className="font-serif">£{getTotalPrice()}</span>
+              <span className="text-zinc-500 uppercase tracking-widest font-bold text-[10px]">Subtotal</span>
+              <span className="font-serif font-bold text-xl text-brand-black">£{getTotalPrice()}</span>
             </div>
             {activeDiscount && (
-              <div className="flex justify-between text-sm text-[#7b9380]">
-                <span className="uppercase tracking-widest font-bold text-[10px]">Discount ({activeDiscount.code})</span>
-                <span className="font-serif">- £{(getTotalPrice() - calculateDiscountedTotal()).toFixed(2)}</span>
+              <div className="flex justify-between text-sm text-brand-gold font-bold">
+                <span className="uppercase tracking-widest text-[10px]">Membership Discount</span>
+                <span className="font-serif text-xl">- £{(getTotalPrice() - calculateDiscountedTotal()).toFixed(2)}</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-zinc-400 uppercase tracking-widest font-bold text-[10px]">Shipping</span>
-              <span className="text-[#7b9380] uppercase tracking-widest font-bold text-[10px]">Complimentary</span>
+              <span className="text-zinc-500 uppercase tracking-widest font-bold text-[10px]">UK Shipping</span>
+              <span className="text-brand-gold uppercase tracking-[0.2em] font-bold text-[10px] italic">Complimentary</span>
             </div>
-            <div className="flex justify-between items-center pt-4 border-t border-zinc-100">
-              <span className="font-serif text-2xl">Total</span>
-              <span className="font-serif text-3xl text-zinc-950">£{calculateDiscountedTotal().toFixed(2)}</span>
+            <div className="flex justify-between items-center pt-8 border-t border-zinc-200">
+              <span className="font-serif text-2xl text-brand-black uppercase tracking-tighter">Total Due</span>
+              <span className="font-serif text-4xl text-brand-black font-bold">£{calculateDiscountedTotal().toFixed(2)}</span>
             </div>
           </div>
 
-          <div className="mt-12 flex items-center gap-4 p-6 bg-white rounded-sm border border-zinc-100">
-            <ShieldCheck size={32} className="text-[#7b9380]" strokeWidth={1} />
+          <div className="mt-12 flex items-center gap-4 p-8 bg-brand-green-deep text-white rounded-sm shadow-2xl border border-brand-gold/20">
+            <ShieldCheck size={40} className="text-brand-gold" strokeWidth={1} />
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-bold text-zinc-950">Secure Transaction</p>
-              <p className="text-[9px] text-zinc-400 uppercase tracking-widest leading-relaxed">Member data protected with apothecary-grade security</p>
+              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mb-1">Apothecary Guard</p>
+              <p className="text-[9px] text-zinc-400 uppercase tracking-widest leading-relaxed">Encrypted transaction verified by clubhouse security</p>
             </div>
           </div>
         </motion.div>

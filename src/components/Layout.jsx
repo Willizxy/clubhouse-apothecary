@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CartDrawer from './CartDrawer';
 import ToastContainer from './ToastContainer';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useProductsStore } from '../store/useProductsStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { usePostsStore } from '../store/usePostsStore';
@@ -15,13 +14,12 @@ export default function Layout() {
   const { checkAuth } = useAuthStore();
   const { fetchPosts } = usePostsStore();
 
-  // Scroll to top on route change
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  // Fetch data globally on mount
   useEffect(() => {
+    console.log('Layout: Initializing data fetching...');
     fetchProducts();
     checkAuth();
     fetchPosts();
@@ -34,17 +32,9 @@ export default function Layout() {
       <ToastContainer />
       
       <main className="flex-grow">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <div key={pathname}>
+          <Outlet />
+        </div>
       </main>
 
       <Footer />

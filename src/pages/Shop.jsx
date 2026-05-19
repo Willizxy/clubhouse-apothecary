@@ -1,10 +1,10 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useCartStore } from '../store/useCartStore';
 import { useToastStore } from '../store/useToastStore';
 import { useProductsStore } from '../store/useProductsStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Search, X, Eye, ShoppingCart, Star, Plus, Minus, ChevronRight } from 'lucide-react';
+import { Search, X, Eye, ShoppingCart, Star, Plus, Minus, ChevronRight, AlertCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import Skeleton from '../components/Skeleton';
@@ -25,7 +25,7 @@ const QuickViewModal = ({ product, isOpen, onClose }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 z-[100] backdrop-blur-sm"
+            className="fixed inset-0 bg-brand-black/60 z-[100] backdrop-blur-sm"
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -34,7 +34,7 @@ const QuickViewModal = ({ product, isOpen, onClose }) => {
             role="dialog"
             aria-modal="true"
             aria-label={`Quick view: ${product.name}`}
-            className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[900px] md:h-[600px] bg-white z-[110] shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row"
+            className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[900px] md:h-[600px] bg-white z-[110] shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row border border-brand-gold/10"
           >
             <button 
               onClick={onClose}
@@ -44,15 +44,15 @@ const QuickViewModal = ({ product, isOpen, onClose }) => {
               <X size={20} />
             </button>
 
-            <div className="w-full md:w-1/2 bg-zinc-100 flex items-center justify-center p-12">
+            <div className="w-full md:w-1/2 bg-zinc-50 flex items-center justify-center p-12 border-r border-zinc-100">
               <img src={product.image} alt={product.name} className="w-full h-full object-contain mix-blend-multiply" />
             </div>
 
             <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto">
-              <span className="text-[10px] tracking-[0.4em] uppercase text-[#7b9380] font-bold mb-4 block">{product.type}</span>
-              <h2 className="font-serif text-4xl text-zinc-950 mb-4">{product.name}</h2>
+              <span className="text-[10px] tracking-[0.4em] uppercase text-brand-gold font-bold mb-4 block">{product.type}</span>
+              <h2 className="font-serif text-4xl text-brand-black mb-4">{product.name}</h2>
               <div className="flex items-center gap-2 mb-6">
-                <div className="flex text-[#7b9380]">
+                <div className="flex text-brand-gold">
                   {[...Array(5)].map((_, i) => <Star key={i} size={12} fill="currentColor" />)}
                 </div>
                 <span className="text-[10px] tracking-widest uppercase font-bold text-zinc-400">{product.reviews?.length || 0} Reviews</span>
@@ -75,7 +75,7 @@ const QuickViewModal = ({ product, isOpen, onClose }) => {
                   onClose();
                 }}
                 disabled={product.isSoldOut}
-                className="w-full bg-zinc-950 text-white py-4 uppercase tracking-[0.3em] text-xs font-bold hover:bg-zinc-800 transition-colors disabled:opacity-50 mb-6"
+                className="w-full bg-brand-green-deep text-brand-gold py-4 uppercase tracking-[0.3em] text-xs font-bold hover:bg-brand-black transition-colors disabled:opacity-50 mb-6 shadow-xl border border-brand-gold/20"
               >
                 {product.isSoldOut ? 'Out of Stock' : 'Add to Kit Bag'}
               </button>
@@ -83,7 +83,7 @@ const QuickViewModal = ({ product, isOpen, onClose }) => {
               <Link 
                 to={`/shop/${product.slug}`}
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 text-[10px] tracking-widest uppercase font-bold text-zinc-400 hover:text-zinc-950 transition-colors"
+                className="flex items-center justify-center gap-2 text-[10px] tracking-widest uppercase font-bold text-zinc-400 hover:text-brand-gold transition-colors"
               >
                 View Full Details <ChevronRight size={14} />
               </Link>
@@ -99,24 +99,25 @@ const ProductCard = ({ product, onQuickView }) => {
   const { addItem } = useCartStore();
   const { addToast } = useToastStore();
   
+  if (!product) return null;
+
   return (
     <motion.div 
-      layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       className="group"
     >
-      <div className="relative w-full aspect-[4/5] bg-zinc-100 flex items-center justify-center overflow-hidden mb-8 rounded-sm p-8">
+      <div className="relative w-full aspect-[4/5] bg-zinc-100 flex items-center justify-center overflow-hidden mb-8 rounded-sm p-8 border border-zinc-50 shadow-sm transition-all duration-500 group-hover:shadow-xl group-hover:border-brand-gold/10">
         {/* Badges */}
         <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
           {product.isNew && (
-            <span className="bg-[#7b9380] text-white text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm">New</span>
+            <span className="bg-brand-gold text-brand-black text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm shadow-lg">New</span>
           )}
           {product.isLimited && (
-            <span className="bg-zinc-950 text-white text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm">Limited</span>
+            <span className="bg-brand-green-deep text-brand-gold text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm shadow-lg border border-brand-gold/20">Limited</span>
           )}
           {product.isSoldOut && (
-            <span className="bg-zinc-400 text-white text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm">Sold Out</span>
+            <span className="bg-zinc-400 text-white text-[8px] tracking-[0.2em] uppercase font-bold px-2 py-1 rounded-sm shadow-lg">Sold Out</span>
           )}
         </div>
 
@@ -134,7 +135,7 @@ const ProductCard = ({ product, onQuickView }) => {
           <button 
             onClick={() => onQuickView(product)}
             aria-label={`Quick view ${product.name}`}
-            className="flex-1 bg-white text-zinc-950 py-3 text-[9px] tracking-widest uppercase font-bold shadow-xl hover:bg-zinc-50 transition-colors flex items-center justify-center gap-2"
+            className="flex-1 bg-white text-brand-black py-3 text-[9px] tracking-widest uppercase font-bold shadow-xl hover:bg-brand-gold hover:text-brand-black transition-colors flex items-center justify-center gap-2 border border-zinc-100"
           >
             <Eye size={14} /> Quick View
           </button>
@@ -145,7 +146,7 @@ const ProductCard = ({ product, onQuickView }) => {
                 addToast(`${product.name} added to kit bag`);
               }}
               aria-label={`Add ${product.name} to kit bag`}
-              className="w-12 bg-zinc-950 text-white flex items-center justify-center shadow-xl hover:bg-zinc-800 transition-colors"
+              className="w-12 bg-brand-green-deep text-brand-gold flex items-center justify-center shadow-xl hover:bg-brand-black transition-colors border border-brand-gold/20"
             >
               <ShoppingCart size={16} />
             </button>
@@ -155,15 +156,15 @@ const ProductCard = ({ product, onQuickView }) => {
 
       <div className="text-center px-4">
         <Link to={`/shop/${product.slug}`}>
-          <h3 className="font-serif text-3xl text-zinc-950 mb-3 hover:text-zinc-600 transition-colors">{product.name}</h3>
+          <h3 className="font-serif text-3xl text-brand-black mb-3 hover:text-brand-gold transition-colors">{product.name}</h3>
         </Link>
-        <p className="text-[10px] font-bold text-zinc-400 tracking-[0.3em] uppercase mb-4">{product.notes}</p>
-        <p className="text-zinc-500 font-light text-sm mb-8 h-12 leading-relaxed">{product.desc}</p>
+        <p className="text-[10px] font-bold text-brand-gold/80 tracking-[0.3em] uppercase mb-4">{product.notes}</p>
+        <p className="text-zinc-500 font-light text-sm mb-8 h-12 leading-relaxed line-clamp-2">{product.desc}</p>
         <div className="flex items-center justify-between mt-6 pt-6 border-t border-zinc-100">
-          <span className="text-xl font-serif text-zinc-950">£{product.price}</span>
+          <span className="text-xl font-serif text-brand-black">£{product.price}</span>
           <Link 
             to={`/shop/${product.slug}`}
-            className="text-[10px] tracking-[0.2em] uppercase font-bold border-b-2 border-zinc-950 pb-1 text-zinc-950 hover:text-zinc-500 hover:border-zinc-500 transition-all duration-300"
+            className="text-[10px] tracking-[0.2em] uppercase font-bold border-b-2 border-brand-gold pb-1 text-brand-black hover:text-brand-gold hover:border-brand-gold-light transition-all duration-300"
           >
             Details
           </Link>
@@ -185,33 +186,35 @@ const ProductSkeleton = () => (
 );
 
 export default function Shop() {
-  const { products: allProducts, isLoading: isProductsLoading } = useProductsStore();
-  const [isLoading, setIsLoading] = useState(true);
+  const { products: allProducts = [], isLoading: isProductsLoading, error: productsError } = useProductsStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [activeFilter, setActiveFilter] = useState('all');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
 
   useEffect(() => {
-    if (!isProductsLoading) {
-      const timer = setTimeout(() => setIsLoading(false), 300);
-      return () => clearTimeout(timer);
-    }
-  }, [isProductsLoading]);
+    console.log('Shop: Rendered. Status:', { 
+      isProductsLoading, 
+      count: allProducts.length, 
+      error: productsError 
+    });
+  }, [allProducts, isProductsLoading, productsError]);
 
   const filteredProducts = useMemo(() => {
+    if (!allProducts || !Array.isArray(allProducts)) return [];
+    
     let result = [...allProducts];
 
     if (searchQuery) {
       result = result.filter(p => 
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.notes.toLowerCase().includes(searchQuery.toLowerCase())
+        p.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.desc?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.notes?.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
 
     if (activeFilter !== 'all') {
-      result = result.filter(p => p.type.toLowerCase().includes(activeFilter.toLowerCase()));
+      result = result.filter(p => p.type?.toLowerCase().includes(activeFilter.toLowerCase()));
     }
 
     if (sortBy === 'price-low') {
@@ -226,6 +229,22 @@ export default function Shop() {
   }, [allProducts, searchQuery, activeFilter, sortBy]);
 
   const categories = ['all', 'Oil', 'Butter', 'Set'];
+
+  if (productsError) {
+    return (
+      <div className="pt-40 pb-24 text-center">
+        <AlertCircle size={48} className="mx-auto text-red-400 mb-6" />
+        <h2 className="font-serif text-3xl mb-4 text-brand-black">Connection Interrupted</h2>
+        <p className="text-zinc-500 font-light mb-8 max-w-md mx-auto">We couldn't retrieve the apothecary inventory. Check your connection or refresh the pitch.</p>
+        <button 
+          onClick={() => window.location.reload()}
+          className="bg-brand-green-deep text-brand-gold px-10 py-4 uppercase tracking-widest text-xs font-bold shadow-xl border border-brand-gold/20"
+        >
+          Refresh Pitch
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-32 pb-24 bg-white min-h-screen">
@@ -247,22 +266,22 @@ export default function Shop() {
           <motion.span 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-[10px] tracking-[0.4em] uppercase text-zinc-400 font-bold mb-4 block"
+            className="text-brand-gold text-[10px] tracking-[0.5em] uppercase font-bold mb-4 block"
           >
             Apothecary Collections
           </motion.span>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-serif text-5xl md:text-6xl text-zinc-950 mb-6"
+            className="font-serif text-5xl md:text-6xl lg:text-7xl text-brand-black mb-6"
           >
-            The Starting Front Row
+            The Starting <span className="italic">Front Row</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-zinc-500 max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-zinc-500 max-w-2xl mx-auto font-light leading-relaxed text-lg"
           >
             Explore our curated selection of premium beard oils and butters, designed for post-match recovery and clubhouse presentation.
           </motion.p>
@@ -276,14 +295,14 @@ export default function Shop() {
               placeholder="Search the kit bag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-zinc-50 border-none pl-12 pr-4 py-3 text-sm focus:ring-1 focus:ring-zinc-200 outline-none transition-all rounded-sm"
+              className="w-full bg-zinc-50 border border-zinc-100 pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-brand-gold transition-all rounded-sm"
               aria-label="Search products"
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-950"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-brand-black"
               >
                 <X size={14} />
               </button>
@@ -297,7 +316,7 @@ export default function Shop() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort products"
-                className="text-[10px] uppercase tracking-widest font-bold text-zinc-950 bg-transparent outline-none cursor-pointer"
+                className="text-[10px] uppercase tracking-widest font-bold text-brand-black bg-transparent outline-none cursor-pointer hover:text-brand-gold transition-colors"
               >
                 <option value="featured">Featured</option>
                 <option value="price-low">Price: Low-High</option>
@@ -314,7 +333,7 @@ export default function Shop() {
                   key={cat}
                   onClick={() => setActiveFilter(cat)}
                   aria-pressed={activeFilter === cat}
-                  className={`text-[10px] uppercase tracking-widest font-bold transition-colors ${activeFilter === cat ? 'text-zinc-950 border-b-2 border-zinc-950' : 'text-zinc-400 hover:text-zinc-600'}`}
+                  className={`text-[10px] uppercase tracking-widest font-bold transition-colors ${activeFilter === cat ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-zinc-400 hover:text-brand-black'}`}
                 >
                   {cat}
                 </button>
@@ -323,7 +342,7 @@ export default function Shop() {
           </div>
         </div>
 
-        {isLoading ? (
+        {isProductsLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12 lg:gap-20">
             {[...Array(6)].map((_, i) => (
               <ProductSkeleton key={i} />
@@ -334,7 +353,7 @@ export default function Shop() {
             <p className="font-serif text-2xl text-zinc-400 mb-4">No gear matches your search.</p>
             <button 
               onClick={() => { setSearchQuery(''); setActiveFilter('all'); }}
-              className="text-[10px] uppercase tracking-widest font-bold border-b border-zinc-950 pb-1"
+              className="text-[10px] uppercase tracking-widest font-bold border-b border-brand-black pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors"
             >
               Clear all filters
             </button>

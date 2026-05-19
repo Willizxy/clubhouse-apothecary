@@ -9,11 +9,11 @@ import Skeleton from '../components/Skeleton';
 
 const BlogSkeleton = () => (
   <div className="space-y-6">
-    <Skeleton className="w-full aspect-video" />
+    <Skeleton className="w-full aspect-video bg-zinc-100" />
     <div className="space-y-4">
-      <Skeleton className="h-4 w-1/4" />
-      <Skeleton className="h-8 w-full" />
-      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-4 w-1/4 bg-zinc-100" />
+      <Skeleton className="h-8 w-full bg-zinc-100" />
+      <Skeleton className="h-20 w-full bg-zinc-100" />
     </div>
   </div>
 );
@@ -63,22 +63,22 @@ export default function Blog() {
           <motion.span 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-[10px] tracking-[0.4em] uppercase text-zinc-400 font-bold mb-4 block"
+            className="text-brand-gold text-[10px] tracking-[0.5em] uppercase font-bold mb-4 block"
           >
             The Touchline Journal
           </motion.span>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-serif text-5xl md:text-6xl text-zinc-950 mb-6"
+            className="font-serif text-5xl md:text-6xl lg:text-7xl text-brand-black mb-6"
           >
-            Clubhouse Stories
+            Clubhouse <span className="italic">Stories</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-zinc-500 max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-zinc-500 max-w-2xl mx-auto font-light leading-relaxed text-lg"
           >
             Insights into the rugby lifestyle, the science of apothecary, and rituals of the Third Half.
           </motion.p>
@@ -93,14 +93,14 @@ export default function Blog() {
               placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-zinc-50 border-none pl-12 pr-4 py-3 text-sm focus:ring-1 focus:ring-zinc-200 outline-none transition-all rounded-sm"
+              className="w-full bg-zinc-50 border border-zinc-100 pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-brand-gold transition-all rounded-sm"
               aria-label="Search articles"
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-950"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-brand-black"
               >
                 <X size={14} />
               </button>
@@ -113,7 +113,7 @@ export default function Blog() {
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
                 aria-pressed={activeFilter === cat}
-                className={`text-[10px] uppercase tracking-widest font-bold transition-colors whitespace-nowrap ${activeFilter === cat ? 'text-zinc-950 border-b-2 border-zinc-950' : 'text-zinc-400 hover:text-zinc-600'}`}
+                className={`text-[10px] uppercase tracking-widest font-bold transition-colors whitespace-nowrap ${activeFilter === cat ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-zinc-400 hover:text-brand-black'}`}
               >
                 {cat}
               </button>
@@ -132,7 +132,7 @@ export default function Blog() {
             <p className="font-serif text-2xl text-zinc-400 mb-4">No stories match your search.</p>
             <button 
               onClick={() => { setSearchQuery(''); setActiveFilter('all'); }}
-              className="text-[10px] uppercase tracking-widest font-bold border-b border-zinc-950 pb-1"
+              className="text-[10px] uppercase tracking-widest font-bold border-b border-brand-black pb-1 hover:text-brand-gold transition-colors"
             >
               Clear all filters
             </button>
@@ -147,23 +147,23 @@ export default function Blog() {
                 transition={{ delay: Math.min(index * 0.1, 0.5) }}
                 className="group"
               >
-                <Link to={`/blog/${post.slug}`} className="block overflow-hidden rounded-sm mb-6 bg-zinc-100 aspect-video relative">
+                <Link to={`/blog/${post.slug}`} className="block overflow-hidden rounded-sm mb-6 bg-zinc-50 aspect-video relative border border-zinc-100">
                   <img 
                     src={post.image} 
                     alt={post.title} 
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 group-hover:opacity-80"
                   />
-                  <div className="absolute inset-0 bg-zinc-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-brand-green-deep/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </Link>
                 
                 <div className="flex items-center gap-4 mb-4">
-                  <span className="text-[10px] tracking-widest uppercase font-bold text-[#7b9380]">{post.category}</span>
-                  <span className="w-1 h-1 rounded-full bg-zinc-300"></span>
+                  <span className="text-[10px] tracking-widest uppercase font-bold text-brand-gold">{post.category}</span>
+                  <span className="w-1 h-1 rounded-full bg-zinc-200"></span>
                   <span className="text-[10px] tracking-widest uppercase text-zinc-400">{post.date}</span>
                 </div>
 
-                <h2 className="font-serif text-2xl text-zinc-950 mb-4 group-hover:text-zinc-600 transition-colors">
+                <h2 className="font-serif text-2xl text-brand-black mb-4 group-hover:text-brand-gold transition-colors">
                   <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 
@@ -173,7 +173,7 @@ export default function Blog() {
 
                 <Link 
                   to={`/blog/${post.slug}`} 
-                  className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-bold text-zinc-950 group/link"
+                  className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-bold text-brand-black group/link hover:text-brand-gold transition-colors"
                 >
                   Read Article <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
