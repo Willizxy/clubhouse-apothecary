@@ -6,6 +6,6 @@ binding = "DB"
 database_name = "clubhouse-apothecary-db"
 database_id = "ad4d0a3e-6577-4ee2-9d6b-4a646fe2babd"
 
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "clubhouse-apothecary-media"
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "clubhouse-apothecary-media"
