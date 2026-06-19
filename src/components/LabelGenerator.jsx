@@ -312,7 +312,7 @@ export default function LabelGenerator() {
     const cy = 295.5; // Center Y
 
     return chars.map((char, i) => {
-      const angleDeg = (i - (N - 1) / 2) * step;
+      const angleDeg = ((N - 1) / 2 - i) * step;
 
       return (
         <div
