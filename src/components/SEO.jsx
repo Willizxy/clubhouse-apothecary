@@ -7,9 +7,9 @@ export default function SEO({
   ogImage = "/api/media/assets/room.png",
   ogType = "website" 
 }) {
-  const siteTitle = "Clubhouse Apothecary | Premium Rugby Grooming";
+  const siteTitle = "Clubhouse Apothecary | Premium Rugby & Performance Grooming";
   const fullTitle = title ? `${title} | Clubhouse Apothecary` : siteTitle;
-  const defaultDescription = "Premium grooming essentials for the modern rugby gentleman. Handcrafted in the UK for the post-match recovery.";
+  const defaultDescription = "Premium self-care and grooming essentials for the modern rugby player. Crafted in the UK for the post-match recovery.";
   const metaDescription = description || defaultDescription;
   
   return (
@@ -34,7 +34,7 @@ export default function SEO({
 
       {/* Additional Performance & Discovery Tags */}
       <meta name="robots" content="index, follow" />
-      <meta name="theme-color" content="#09090b" />
+      <meta name="theme-color" content="#1B2D1B" />
     </Helmet>
   );
 }

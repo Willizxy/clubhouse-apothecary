@@ -4,7 +4,8 @@ import { useAuthStore } from '../store/useAuthStore';
 import { useToastStore } from '../store/useToastStore';
 import { useProductsStore } from '../store/useProductsStore';
 import SEO from '../components/SEO';
-import { LogOut, LayoutDashboard, Package, Tag, MessageSquare, Star, PenLine, Trash2, ChevronLeft, TrendingUp, AlertCircle, ShoppingCart, Search, Image } from 'lucide-react';
+import { LogOut, LayoutDashboard, Package, Tag, MessageSquare, Star, PenLine, Trash2, ChevronLeft, TrendingUp, AlertCircle, ShoppingCart, Search, Image, Printer } from 'lucide-react';
+import LabelGenerator from '../components/LabelGenerator';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 
@@ -258,6 +259,7 @@ export default function Admin() {
             { id: 'discounts', icon: <Tag size={14}/>, label: 'Promos' },
             { id: 'gallery', icon: <Image size={14}/>, label: 'Gallery' },
             { id: 'reviews', icon: <MessageSquare size={14}/>, label: 'Reviews' },
+            { id: 'labels', icon: <Printer size={14}/>, label: 'Labels' },
           ].map(tab => (
             <button key={tab.id} onClick={() => { setActiveTab(tab.id); setIsEditingPost(false); }} className={`pb-4 text-[10px] uppercase tracking-widest font-bold transition-colors flex items-center gap-2 whitespace-nowrap ${activeTab === tab.id ? 'text-zinc-950 border-b-2 border-zinc-950' : (activeTab === 'order-details' && tab.id === 'orders' ? 'text-zinc-950 border-b-2 border-zinc-950' : 'text-zinc-400 hover:text-zinc-600')}`}>
               {tab.icon} {tab.label}
@@ -469,6 +471,12 @@ export default function Admin() {
               ))}
               {reviews.length === 0 && <p className="text-center italic text-zinc-400 p-20 bg-zinc-50 rounded-sm border border-dashed">No pending reviews.</p>}
             </div>
+          </div>
+        )}
+
+        {activeTab === 'labels' && (
+          <div className="space-y-8">
+            <LabelGenerator />
           </div>
         )}
       </div>
