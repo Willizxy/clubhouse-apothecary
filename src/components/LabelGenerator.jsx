@@ -304,37 +304,42 @@ export default function LabelGenerator() {
     const N = chars.length;
     if (N === 0) return null;
 
-    const step = Math.max(2, Math.min(3.5, 80 / N));
+    // Spacing scales linearly with footerSize to prevent overlapping at larger sizes
+    const baseStep = Math.max(1.8, Math.min(3.6, 75 / N));
+    const step = baseStep * footerSize;
     const r = 242.5; // Radius
     const cx = 295.5; // Center X
     const cy = 295.5; // Center Y
 
     return chars.map((char, i) => {
-      const angleDeg = 90 + ((N - 1) / 2 - i) * step;
-      const angleRad = (angleDeg * Math.PI) / 180;
-      const x = cx + r * Math.cos(angleRad);
-      const y = cy + r * Math.sin(angleRad);
-      const rotation = angleDeg - 90;
+      const angleDeg = (i - (N - 1) / 2) * step;
 
       return (
-        <text
+        <div
           key={i}
-          x={x}
-          y={y}
-          textAnchor="middle"
-          dominantBaseline="central"
-          transform={`rotate(${rotation}, ${x}, ${y})`}
+          className="absolute flex justify-center items-center overflow-visible pointer-events-none"
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: `${16 * footerSize}px`,
-            fontWeight: footerFw,
-            letterSpacing: '2px',
-            fill: goldColor,
-            textTransform: 'uppercase',
+            left: `${cx}px`,
+            top: `${cy}px`,
+            width: '0px',
+            height: '0px',
+            transform: `rotate(${angleDeg}deg) translateY(${r}px)`,
           }}
         >
-          {char}
-        </text>
+          <span
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontSize: `${16 * footerSize}px`,
+              fontWeight: footerFw,
+              color: goldColor,
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              display: 'block',
+            }}
+          >
+            {char}
+          </span>
+        </div>
       );
     });
   };
@@ -897,16 +902,15 @@ export default function LabelGenerator() {
               {typeText}
             </div>
 
-            {/* Footer SVG (Curved Text replacement using exact math for html2canvas compatibility) */}
-            <svg 
-              viewBox="0 0 591 591" 
-              className="absolute top-0 left-0 w-full h-full pointer-events-none"
+            {/* Footer Curved Text (HTML/CSS-based for perfect html2canvas export and scaling support) */}
+            <div 
+              className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden"
               style={{ 
                 transform: `translateY(${footerY}px)`,
               }}
             >
               {renderFooterText()}
-            </svg>
+            </div>
 
           </div>
         </div>
