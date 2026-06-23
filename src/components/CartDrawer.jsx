@@ -173,8 +173,10 @@ export default function CartDrawer() {
               >
                 <ShoppingBag size={18} /> Proceed To Checkout
               </button>
-              <p className="text-center text-[10px] text-zinc-400 mt-4 tracking-widest uppercase">
-                Free UK Shipping On All Kit Bags
+              <p className="text-center text-[10px] text-zinc-500 mt-4 tracking-widest uppercase font-bold">
+                {getTotalPrice() >= 30 
+                  ? "✓ You've Unlocked Free UK Shipping" 
+                  : `Spend £${(30 - getTotalPrice()).toFixed(0)} more for Free Shipping`}
               </p>
             </div>
           </motion.div>

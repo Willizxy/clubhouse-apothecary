@@ -63,6 +63,9 @@ export default function Checkout() {
     }
   };
 
+  const shippingFee = calculateDiscountedTotal() >= 30 ? 0 : 5.60;
+  const finalTotal = calculateDiscountedTotal() + shippingFee;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -74,7 +77,7 @@ export default function Checkout() {
         body: JSON.stringify({
           customer: formData,
           items: items,
-          total: calculateDiscountedTotal(),
+          total: finalTotal,
           discountCode: activeDiscount?.code || null,
           referralCode: referralCode || null
         }),
@@ -213,11 +216,17 @@ export default function Checkout() {
             )}
             <div className="flex justify-between text-sm">
               <span className="text-zinc-500 uppercase tracking-widest font-bold text-[10px]">UK Shipping</span>
-              <span className="text-brand-gold uppercase tracking-[0.2em] font-bold text-[10px] italic">Complimentary</span>
+              <span className="font-serif font-bold text-lg text-brand-black">
+                {shippingFee === 0 ? (
+                  <span className="text-brand-gold uppercase tracking-[0.2em] font-bold text-[10px] italic">Complimentary</span>
+                ) : (
+                  `£${shippingFee.toFixed(2)}`
+                )}
+              </span>
             </div>
             <div className="flex justify-between items-center pt-8 border-t border-zinc-200">
               <span className="font-serif text-2xl text-brand-black uppercase tracking-tighter">Total Due</span>
-              <span className="font-serif text-4xl text-brand-black font-bold">£{calculateDiscountedTotal().toFixed(2)}</span>
+              <span className="font-serif text-4xl text-brand-black font-bold">£{finalTotal.toFixed(2)}</span>
             </div>
           </div>
 

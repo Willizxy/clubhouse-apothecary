@@ -34,6 +34,7 @@ export default function Navbar() {
   const rightLinks = [
     { name: 'Locker Room', path: '/locker-room' },
     { name: 'Our Ethos', path: '/ethos' },
+    { name: 'Wholesale', path: '/wholesale' },
   ];
 
   const isHome = location.pathname === '/';

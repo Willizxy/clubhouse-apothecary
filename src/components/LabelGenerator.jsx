@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import html2canvas from 'html2canvas';
+import { useState, useRef } from 'react';
+import { toPng } from 'html-to-image';
 
 const presets = {
   third_half: {
@@ -20,6 +20,9 @@ const presets = {
 };
 
 export default function LabelGenerator() {
+  const previewWrapperRef = useRef(null);
+  const exportCanvasRef = useRef(null);
+
   // Brand 1 Controls
   const [brand1Text, setBrand1Text] = useState('CLUBHOUSE');
   const [brand1Size, setBrand1Size] = useState(1);
@@ -269,9 +272,9 @@ export default function LabelGenerator() {
     }
   };
 
-  const exportLabel = () => {
-    const canvasEl = document.getElementById('export-canvas');
-    const wrapper = document.getElementById('preview-wrapper');
+  const exportLabel = async () => {
+    const canvasEl = exportCanvasRef.current;
+    const wrapper = previewWrapperRef.current;
     if (!canvasEl || !wrapper) return;
 
     const productMain = mainText.replace(/\s+/g, '_');
@@ -280,23 +283,34 @@ export default function LabelGenerator() {
     const originalTransform = wrapper.style.transform;
     wrapper.style.transform = 'none';
 
-    setTimeout(() => {
-      html2canvas(canvasEl, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: null,
-      }).then(canvas => {
-        wrapper.style.transform = originalTransform;
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = canvas.toDataURL('image/png', 1.0);
-        link.click();
-      }).catch(err => {
-        wrapper.style.transform = originalTransform;
-        console.error('Export error:', err);
-        alert('There was an issue generating the label. Check the console for details.');
+    // Small delay to allow browser to complete any layout repaints after removing transform scale
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    try {
+      const dataUrl = await toPng(canvasEl, {
+        quality: 1.0,
+        pixelRatio: 4, // Higher pixel ratio for sharp prints
+        cacheBust: true,
+        style: {
+          transform: 'none',
+        },
+        fontEmbedCSS: `
+          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+        `
       });
-    }, 100);
+
+      wrapper.style.transform = originalTransform;
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      wrapper.style.transform = originalTransform;
+      console.error('Export error:', err);
+      alert('There was an issue generating the label. Check the console for details.');
+    }
   };
 
   const renderFooterText = () => {
@@ -739,12 +753,17 @@ export default function LabelGenerator() {
 
       {/* Main Preview Area */}
       <div className="lg:col-span-7 bg-pitch-grid rounded-sm p-8 flex flex-col justify-center items-center relative overflow-hidden min-h-[600px] border border-zinc-800">
-        <div id="preview-wrapper" className="origin-center scale-[0.7] sm:scale-[0.8] md:scale-90 lg:scale-[0.8] xl:scale-95 transition-transform duration-300 relative shadow-2xl rounded-full">
+        <div 
+          ref={previewWrapperRef}
+          id="preview-wrapper" 
+          className="origin-center scale-[0.7] sm:scale-[0.8] md:scale-90 lg:scale-[0.8] xl:scale-95 transition-transform duration-300 relative shadow-2xl rounded-full"
+        >
           <div className="absolute -top-8 left-0 w-full text-center text-[10px] font-bold text-zinc-500 uppercase tracking-widest select-none pointer-events-none">
             Print Label Preview
           </div>
 
           <div
+            ref={exportCanvasRef}
             id="export-canvas"
             className="select-none relative flex flex-col justify-center items-center text-center overflow-hidden transition-colors duration-300"
             style={{
@@ -842,13 +861,13 @@ export default function LabelGenerator() {
               <svg 
                 id="display-logo" 
                 viewBox="0 0 100 120" 
-                fill="currentColor"
+                fill={goldColor}
                 className="transition-[height] duration-200"
                 style={{ 
                   height: `${logoSize}px`, 
                   width: 'auto', 
                   display: 'block',
-                  stroke: 'currentColor',
+                  stroke: goldColor,
                   strokeWidth: logoStroke,
                   strokeLinejoin: 'round',
                   strokeLinecap: 'round',

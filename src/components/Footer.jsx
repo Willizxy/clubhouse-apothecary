@@ -72,6 +72,7 @@ export default function Footer() {
             <li><Link to="/support" className="hover:text-brand-gold transition-colors">Contact Us</Link></li>
             <li><Link to="/apothecary" className="hover:text-brand-gold transition-colors">The Apothecary</Link></li>
             <li><Link to="/partnerships" className="hover:text-brand-gold transition-colors">Club Partnerships</Link></li>
+            <li><Link to="/wholesale" className="hover:text-brand-gold transition-colors">Wholesale & Bulk</Link></li>
             <li><Link to="/terms" className="hover:text-brand-gold transition-colors">Terms of Service</Link></li>
             <li><Link to="/privacy" className="hover:text-brand-gold transition-colors">Privacy Policy</Link></li>
           </ul>

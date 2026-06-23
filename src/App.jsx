@@ -25,6 +25,7 @@ const OrderSuccess = lazy(() => import('./pages/OrderSuccess'));
 const Login = lazy(() => import('./pages/Login'));
 const Account = lazy(() => import('./pages/Account'));
 const Admin = lazy(() => import('./pages/Admin'));
+const Wholesale = lazy(() => import('./pages/Wholesale'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Sleek Loading Fallback
@@ -67,6 +68,7 @@ function App() {
                 <Route path="login" element={<Login />} />
                 <Route path="account" element={<Account />} />
                 <Route path="admin" element={<Admin />} />
+                <Route path="wholesale" element={<Wholesale />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

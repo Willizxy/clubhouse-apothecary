@@ -170,10 +170,10 @@ INSERT INTO discounts (code, type, value, min_purchase) VALUES ('WELCOME10', 'pe
 INSERT INTO discounts (code, type, value, min_purchase) VALUES ('PROPRULES', 'fixed', 5, 30);
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (1, 'the-third-half-oil', 'The Third Half', 'Beard Oil', 'Lemon, Sweet Orange & Lavender', 'Bright, clean, and soothing. The perfect post-match recovery blend.', 18, '/api/media/assets/Third-Half.png', '["/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png"]', 50, 0, 0, 0, 'Crafted for the moments after the final whistle, The Third Half is our most refreshing blend. The citrus top notes of Lemon and Sweet Orange provide an immediate pick-me-up, while the Lavender undertones soothe the skin and mind.', 'Jojoba Oil, Grapeseed Oil, Sweet Almond Oil, Vitamin E, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Apply 3-5 drops to the palm of your hand and massage into a clean, damp beard. Comb through to distribute evenly.');
+VALUES (1, 'the-third-half-oil', 'The Third Half (Full Size)', 'Beard Oil', 'Lemon, Sweet Orange & Lavender (30ml)', 'Bright, clean, and soothing. The perfect post-match recovery blend.', 18, '/api/media/assets/Third-Half.png', '["/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png"]', 50, 0, 0, 0, 'Crafted for the moments after the final whistle, The Third Half is our most refreshing blend. The citrus top notes of Lemon and Sweet Orange provide an immediate pick-me-up, while the Lavender undertones soothe the skin and mind.', 'Jojoba Oil, Grapeseed Oil, Sweet Almond Oil, Vitamin E, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Apply 3-5 drops to the palm of your hand and massage into a clean, damp beard. Comb through to distribute evenly.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (1, 'The Third Half', 'Lemon, Sweet Orange & Lavender', 'Bright, clean, and soothing. The perfect post-match recovery blend.', 'Beard Oil');
+VALUES (1, 'The Third Half (Full Size)', 'Lemon, Sweet Orange & Lavender (30ml)', 'Bright, clean, and soothing. The perfect post-match recovery blend.', 'Beard Oil');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (1, 'Gareth D.', 5, 'April 20, 2026', 'The perfect pick-me-up after a Saturday match. Scent is clean and doesn''t linger too heavily.', 'approved');
@@ -182,61 +182,145 @@ INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (1, 'Marcus L.', 5, 'April 15, 2026', 'Been looking for something that doesn''t feel like a grease pit. This is it. The lavender really helps the skin.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (2, 'the-set-piece-oil', 'The Set Piece', 'Beard Oil', 'Cedarwood, Bergamot & Black Pepper', 'Grounded, earthy, and sophisticated for the club dinner.', 18, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'A sophisticated, woody profile designed for formal clubhouse occasions. The Set Piece combines the earthy strength of Cedarwood with the complex citrus of Bergamot and a subtle kick of Black Pepper.', 'Jojoba Oil, Grapeseed Oil, Argan Oil, Vitamin E, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Massage into the beard and skin underneath. Best used before a social event for a lasting, sophisticated scent profile.');
+VALUES (2, 'the-set-piece-oil', 'The Set Piece (Full Size)', 'Beard Oil', 'Cedarwood, Bergamot & Black Pepper (30ml)', 'Grounded, earthy, and sophisticated for the club dinner.', 18, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'A sophisticated, woody profile designed for formal clubhouse occasions. The Set Piece combines the earthy strength of Cedarwood with the complex citrus of Bergamot and a subtle kick of Black Pepper.', 'Jojoba Oil, Grapeseed Oil, Argan Oil, Vitamin E, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Massage into the beard and skin underneath. Best used before a social event for a lasting, sophisticated scent profile.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (2, 'The Set Piece', 'Cedarwood, Bergamot & Black Pepper', 'Grounded, earthy, and sophisticated for the club dinner.', 'Beard Oil');
+VALUES (2, 'The Set Piece (Full Size)', 'Cedarwood, Bergamot & Black Pepper (30ml)', 'Grounded, earthy, and sophisticated for the club dinner.', 'Beard Oil');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (2, 'Alun W.', 5, 'April 25, 2026', 'The black pepper gives it a nice edge. Feels premium. Great for the post-match dinner.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (3, 'the-gainline-oil', 'The Gainline', 'Beard Oil', 'Peppermint, Eucalyptus & Rosemary', 'Sharp, cooling, and designed to wake you up before a cold fixture.', 18, '/api/media/assets/The-gainline.png', '["/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png"]', 50, 0, 0, 0, 'Built for the early kick-off on a frost-covered pitch. The Gainline uses high concentrations of Peppermint and Eucalyptus to provide a cooling sensation that opens the senses and wakes up the skin.', 'Jojoba Oil, Grapeseed Oil, Castor Oil, Vitamin E, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply to a clean beard. The eucalyptus and peppermint are particularly effective at clearing the senses during cold weather match days.');
+VALUES (3, 'the-gainline-oil', 'The Gainline (Full Size)', 'Beard Oil', 'Peppermint, Eucalyptus & Rosemary (30ml)', 'Sharp, cooling, and designed to wake you up before a cold fixture.', 18, '/api/media/assets/The-gainline.png', '["/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png"]', 50, 0, 0, 0, 'Built for the early kick-off on a frost-covered pitch. The Gainline uses high concentrations of Peppermint and Eucalyptus to provide a cooling sensation that opens the senses and wakes up the skin.', 'Jojoba Oil, Grapeseed Oil, Castor Oil, Vitamin E, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply to a clean beard. The eucalyptus and peppermint are particularly effective at clearing the senses during cold weather match days.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (3, 'The Gainline', 'Peppermint, Eucalyptus & Rosemary', 'Sharp, cooling, and designed to wake you up before a cold fixture.', 'Beard Oil');
+VALUES (3, 'The Gainline (Full Size)', 'Peppermint, Eucalyptus & Rosemary (30ml)', 'Sharp, cooling, and designed to wake you up before a cold fixture.', 'Beard Oil');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (3, 'Owen F.', 4, 'April 10, 2026', 'Very cooling. Definitely wakes you up. A bit strong if you apply too much, but effective.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (4, 'the-third-half-butter', 'The Third Half', 'Beard Butter', 'Lemon, Sweet Orange & Lavender', 'Deep conditioning with a light hold. The perfect post-match recovery blend.', 22, '/api/media/assets/thirdhalfbutt.png', '["/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png"]', 50, 0, 0, 0, 'Combining the refreshing scent of The Third Half with the deep conditioning power of Shea and Mango butter. Perfect for long-term beard health and light styling.', 'Shea Butter, Mango Butter, Beeswax, Jojoba Oil, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Scoop a small amount, melt between palms, and apply thoroughly through the beard. Best applied at night for deep conditioning.');
+VALUES (9, 'the-third-half-oil-mini', 'The Third Half (Mini)', 'Beard Oil', 'Lemon, Sweet Orange & Lavender (15ml)', 'Bright, clean, and soothing. The 15ml mini edition of our post-match blend.', 10, '/api/media/assets/Third-Half.png', '["/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png"]', 50, 0, 0, 0, 'Crafted for the moments after the final whistle. The citrus top notes of Lemon and Sweet Orange provide an immediate pick-me-up, while the Lavender undertones soothe the skin and mind. Pocket-sized for your kit bag.', 'Jojoba Oil, Grapeseed Oil, Sweet Almond Oil, Vitamin E, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Apply 2-3 drops to the palm of your hand and massage into a clean, damp beard.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (4, 'The Third Half', 'Lemon, Sweet Orange & Lavender', 'Deep conditioning with a light hold. The perfect post-match recovery blend.', 'Beard Butter');
+VALUES (9, 'The Third Half (Mini)', 'Lemon, Sweet Orange & Lavender (15ml)', 'Bright, clean, and soothing. The 15ml mini edition of our post-match blend.', 'Beard Oil');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (10, 'the-set-piece-oil-mini', 'The Set Piece (Mini)', 'Beard Oil', 'Cedarwood, Bergamot & Black Pepper (15ml)', 'Grounded, earthy, and sophisticated. The 15ml mini edition for the club dinner.', 10, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'A sophisticated, woody profile designed for formal clubhouse occasions. The Set Piece combines the earthy strength of Cedarwood with the complex citrus of Bergamot and a subtle kick of Black Pepper. In a handy 15ml mini.', 'Jojoba Oil, Grapeseed Oil, Argan Oil, Vitamin E, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Massage 2-3 drops into the beard and skin underneath.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (10, 'The Set Piece (Mini)', 'Cedarwood, Bergamot & Black Pepper (15ml)', 'Grounded, earthy, and sophisticated. The 15ml mini edition for the club dinner.', 'Beard Oil');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (11, 'the-gainline-oil-mini', 'The Gainline (Mini)', 'Beard Oil', 'Peppermint, Eucalyptus & Rosemary (15ml)', 'Sharp, cooling, and designed to wake you up. The 15ml mini edition.', 10, '/api/media/assets/The-gainline.png', '["/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png"]', 50, 0, 0, 0, 'Built for the early kick-off on a frost-covered pitch. The Gainline uses high concentrations of Peppermint and Eucalyptus to provide a cooling sensation that opens the senses. 15ml travel bottle.', 'Jojoba Oil, Grapeseed Oil, Castor Oil, Vitamin E, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply to a clean beard. The eucalyptus and peppermint are particularly effective at clearing the senses during cold match days.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (11, 'The Gainline (Mini)', 'Peppermint, Eucalyptus & Rosemary (15ml)', 'Sharp, cooling, and designed to wake you up. The 15ml mini edition.', 'Beard Oil');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (4, 'the-third-half-butter', 'The Third Half (Full Size)', 'Beard Butter', 'Lemon, Sweet Orange & Lavender (50ml)', 'Deep conditioning with a light hold. The perfect post-match recovery blend.', 22, '/api/media/assets/thirdhalfbutt.png', '["/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png"]', 50, 0, 0, 0, 'Combining the refreshing scent of The Third Half with the deep conditioning power of Shea and Mango butter. Perfect for long-term beard health and light styling.', 'Shea Butter, Mango Butter, Beeswax, Jojoba Oil, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Scoop a small amount, melt between palms, and apply thoroughly through the beard. Best applied at night for deep conditioning.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (4, 'The Third Half (Full Size)', 'Lemon, Sweet Orange & Lavender (50ml)', 'Deep conditioning with a light hold. The perfect post-match recovery blend.', 'Beard Butter');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (4, 'James T.', 5, 'May 1, 2026', 'Softens the beard like nothing else. The butter is smooth and absorbs well.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (5, 'the-set-piece-butter', 'The Set Piece', 'Beard Butter', 'Cedarwood, Bergamot & Black Pepper', 'Smooth, earthy conditioning for the club dinner.', 22, '/api/media/assets/setpiecebutt.png', '["/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png"]', 50, 0, 0, 0, 'A heavy-duty conditioner with our signature sophisticated scent. Tames flyaways and provides a healthy, matte sheen suitable for the formal clubhouse setting.', 'Shea Butter, Cocoa Butter, Beeswax, Argan Oil, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Work a pea-sized amount into the beard to tame stray hairs and lock in moisture. Provides a soft, manageable hold.');
+VALUES (5, 'the-set-piece-butter', 'The Set Piece (Full Size)', 'Beard Butter', 'Cedarwood, Bergamot & Black Pepper (50ml)', 'Smooth, earthy conditioning for the club dinner.', 22, '/api/media/assets/setpiecebutt.png', '["/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png"]', 50, 0, 0, 0, 'A heavy-duty conditioner with our signature sophisticated scent. Tames flyaways and provides a healthy, matte sheen suitable for the formal clubhouse setting.', 'Shea Butter, Cocoa Butter, Beeswax, Argan Oil, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Work a pea-sized amount into the beard to tame stray hairs and lock in moisture. Provides a soft, manageable hold.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (5, 'The Set Piece', 'Cedarwood, Bergamot & Black Pepper', 'Smooth, earthy conditioning for the club dinner.', 'Beard Butter');
+VALUES (5, 'The Set Piece (Full Size)', 'Cedarwood, Bergamot & Black Pepper (50ml)', 'Smooth, earthy conditioning for the club dinner.', 'Beard Butter');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (5, 'Liam K.', 5, 'April 29, 2026', 'Holds those stray hairs in place without feeling stiff. Scent is incredible.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (6, 'the-gainline-butter', 'The Gainline', 'Beard Butter', 'Peppermint, Eucalyptus & Rosemary', 'Cooling moisture to lock in hydration before a warm fixture.', 22, '/api/media/assets/gainlinebutt.png', '["/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png"]', 50, 0, 0, 1, 'Designed to lock in moisture and protect the beard during physical exertion. The cooling essential oils provide a refreshing sensation that lasts through the warm-up.', 'Shea Butter, Mango Butter, Beeswax, Castor Oil, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply before heading out to the pitch to provide a protective layer against the elements and friction.');
+VALUES (6, 'the-gainline-butter', 'The Gainline (Full Size)', 'Beard Butter', 'Peppermint, Eucalyptus & Rosemary (50ml)', 'Cooling moisture to lock in hydration before a warm fixture.', 22, '/api/media/assets/gainlinebutt.png', '["/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png"]', 50, 0, 0, 0, 'Designed to lock in moisture and protect the beard during physical exertion. The cooling essential oils provide a refreshing sensation that lasts through the warm-up.', 'Shea Butter, Mango Butter, Beeswax, Castor Oil, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply before heading out to the pitch to provide a protective layer against the elements and friction.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (6, 'The Gainline', 'Peppermint, Eucalyptus & Rosemary', 'Cooling moisture to lock in hydration before a warm fixture.', 'Beard Butter');
+VALUES (6, 'The Gainline (Full Size)', 'Peppermint, Eucalyptus & Rosemary (50ml)', 'Cooling moisture to lock in hydration before a warm fixture.', 'Beard Butter');
 
 INSERT INTO reviews (product_id, author, rating, date, comment, status)
 VALUES (6, 'Finn R.', 4, 'April 22, 2026', 'Great protection for the winter matches. Smells very fresh.', 'approved');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (7, 'the-full-front-row', 'The Full Front Row', 'Gift Set', 'Complete Oil Collection', 'All three of our signature oils for the ultimate post-match recovery.', 48, '/api/media/assets/room.png', '["/api/media/assets/room.png","/api/media/assets/room.png","/api/media/assets/room.png"]', 50, 0, 0, 0, 'The ultimate kit for the dedicated rugby player. Includes The Third Half, The Set Piece, and The Gainline beard oils. This set provides a scent profile for every occasion, from the cold morning kick-off to the formal club dinner.', 'See individual product pages for complete ingredient lists.', 'Select the appropriate oil for your pre or post-match needs.');
+VALUES (12, 'the-third-half-butter-mini', 'The Third Half Butter (Mini)', 'Beard Butter', 'Lemon, Sweet Orange & Lavender (15ml)', 'Deep conditioning with a light hold. The 15ml mini edition.', 10, '/api/media/assets/thirdhalfbutt.png', '["/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png","/api/media/assets/thirdhalfbutt.png"]', 50, 0, 0, 0, 'Combining the refreshing scent of The Third Half with the deep conditioning power of Shea and Mango butter. Pocket-sized 15ml tin.', 'Shea Butter, Mango Butter, Beeswax, Jojoba Oil, Lemon Essential Oil, Sweet Orange Essential Oil, Lavender Essential Oil.', 'Scoop a small amount, melt between palms, and apply thoroughly through the beard.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (7, 'The Full Front Row', 'Complete Oil Collection', 'All three of our signature oils for the ultimate post-match recovery.', 'Gift Set');
+VALUES (12, 'The Third Half Butter (Mini)', 'Lemon, Sweet Orange & Lavender (15ml)', 'Deep conditioning with a light hold. The 15ml mini edition.', 'Beard Butter');
 
 INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
-VALUES (8, 'the-matchday-kit', 'The Matchday Kit', 'Gift Set', 'Oil & Butter Duo', 'The perfect pairing. Choose your scent profile in both oil and butter.', 35, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'Lock in moisture and protect your beard with this essential duo. The Matchday Kit includes our signature Beard Oil for deep conditioning and our Beard Butter for a light, protective hold.', 'See individual product pages for complete ingredient lists.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+VALUES (13, 'the-set-piece-butter-mini', 'The Set Piece Butter (Mini)', 'Beard Butter', 'Cedarwood, Bergamot & Black Pepper (15ml)', 'Smooth, earthy conditioning. The 15ml mini edition.', 10, '/api/media/assets/setpiecebutt.png', '["/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png","/api/media/assets/setpiecebutt.png"]', 50, 0, 0, 0, 'A heavy-duty conditioner with our signature sophisticated scent. Tames flyaways and provides a healthy, matte sheen. Pocket-sized 15ml tin.', 'Shea Butter, Cocoa Butter, Beeswax, Argan Oil, Cedarwood Essential Oil, Bergamot Essential Oil, Black Pepper Essential Oil.', 'Work a pea-sized amount into the beard to tame stray hairs and lock in moisture.');
 
 INSERT INTO products_fts (id, name, notes, desc, type)
-VALUES (8, 'The Matchday Kit', 'Oil & Butter Duo', 'The perfect pairing. Choose your scent profile in both oil and butter.', 'Gift Set');
+VALUES (13, 'The Set Piece Butter (Mini)', 'Cedarwood, Bergamot & Black Pepper (15ml)', 'Smooth, earthy conditioning. The 15ml mini edition.', 'Beard Butter');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (14, 'the-gainline-butter-mini', 'The Gainline Butter (Mini)', 'Beard Butter', 'Peppermint, Eucalyptus & Rosemary (15ml)', 'Cooling moisture to lock in hydration. The 15ml mini edition.', 10, '/api/media/assets/gainlinebutt.png', '["/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png","/api/media/assets/gainlinebutt.png"]', 50, 0, 0, 0, 'Designed to lock in moisture and protect the beard during physical exertion. The cooling essential oils provide a refreshing sensation. Pocket-sized 15ml tin.', 'Shea Butter, Mango Butter, Beeswax, Castor Oil, Peppermint Essential Oil, Eucalyptus Essential Oil, Rosemary Essential Oil.', 'Apply before heading out to the pitch to provide a protective layer against the elements.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (14, 'The Gainline Butter (Mini)', 'Peppermint, Eucalyptus & Rosemary (15ml)', 'Cooling moisture to lock in hydration. The 15ml mini edition.', 'Beard Butter');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (15, 'the-mini-scent-flight', 'The Mini Scent Flight', 'Gift Set', '3x 15ml Oils (Complete Mini Collection)', 'Sample all three of our signature rugby-themed oils in kit-bag-friendly 15ml bottles.', 25, '/api/media/assets/room.png', '["/api/media/assets/room.png","/api/media/assets/room.png","/api/media/assets/room.png"]', 50, 0, 0, 0, 'This flight is for the player who wants to rotate their match day routine. Includes 15ml bottles of The Third Half, The Set Piece, and The Gainline. Saves £5 off individual mini retail.', 'See individual product descriptions for full listings.', 'Select the appropriate scent flight bottle for your pre or post-match ritual.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (15, 'The Mini Scent Flight', '3x 15ml Oils (Complete Mini Collection)', 'Sample all three of our signature rugby-themed oils in kit-bag-friendly 15ml bottles.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (16, 'the-full-scent-flight', 'The Full Scent Flight', 'Gift Set', '3x 30ml Oils (Complete Collection)', 'Unbeatable value on our complete 30ml oil rotation. Triggers Free Shipping.', 45, '/api/media/assets/room.png', '["/api/media/assets/room.png","/api/media/assets/room.png","/api/media/assets/room.png"]', 50, 0, 0, 0, 'Deploy all three signature formulations. The Full Scent Flight includes 30ml bottles of The Third Half, The Set Piece, and The Gainline. Saves £9 off individual retail.', 'See individual product descriptions for full listings.', 'Apply 3-5 drops of your selected oil post-game or pre-event.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (16, 'The Full Scent Flight', '3x 30ml Oils (Complete Collection)', 'Unbeatable value on our complete 30ml oil rotation. Triggers Free Shipping.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (17, 'the-third-half-mini-duo', 'The Third Half Mini Duo', 'Gift Set', '15ml Oil + 15ml Butter (Lemon, Orange & Lavender)', 'Perfect introduction to post-match recovery. 15ml oil and 15ml butter duo.', 18, '/api/media/assets/Third-Half.png', '["/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png"]', 50, 0, 0, 0, 'Train your daily beard care. Combines a 15ml oil and 15ml butter of The Third Half post-match formulation. Individual mini retail value is £20.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (17, 'The Third Half Mini Duo', '15ml Oil + 15ml Butter (Lemon, Orange & Lavender)', 'Perfect introduction to post-match recovery. 15ml oil and 15ml butter duo.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (18, 'the-set-piece-mini-duo', 'The Set Piece Mini Duo', 'Gift Set', '15ml Oil + 15ml Butter (Cedarwood & Black Pepper)', 'Sophisticated earthiness on-the-go. 15ml oil and 15ml butter duo.', 18, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'Sized for the travel case. Includes a 15ml oil and 15ml butter of The Set Piece clubhouse blend. Individual mini retail value is £20.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (18, 'The Set Piece Mini Duo', '15ml Oil + 15ml Butter (Cedarwood & Black Pepper)', 'Sophisticated earthiness on-the-go. 15ml oil and 15ml butter duo.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (19, 'the-gainline-mini-duo', 'The Gainline Mini Duo', 'Gift Set', '15ml Oil + 15ml Butter (Peppermint & Eucalyptus)', 'Cooling pre-match preparation kit. 15ml oil and 15ml butter duo.', 18, '/api/media/assets/The-gainline.png', '["/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png"]', 50, 0, 0, 0, 'Frosty mornings sorted. Features a 15ml oil and 15ml butter of The Gainline cooling blend. Individual mini retail value is £20.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (19, 'The Gainline Mini Duo', '15ml Oil + 15ml Butter (Peppermint & Eucalyptus)', 'Cooling pre-match preparation kit. 15ml oil and 15ml butter duo.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (20, 'the-third-half-full-size-duo', 'The Third Half Full Duo', 'Gift Set', '30ml Oil + 50ml Butter (Lemon, Orange & Lavender)', 'The ultimate post-match routine. 30ml oil and 50ml butter. Triggers Free Shipping.', 35, '/api/media/assets/Third-Half.png', '["/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png","/api/media/assets/Third-Half.png"]', 50, 0, 0, 0, 'The heavyweight daily conditioning routine. Includes The Third Half 30ml oil and 50ml butter. Saves £5 off individual retail pricing.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (20, 'The Third Half Full Duo', '30ml Oil + 50ml Butter (Lemon, Orange & Lavender)', 'The ultimate post-match routine. 30ml oil and 50ml butter. Triggers Free Shipping.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (21, 'the-set-piece-full-size-duo', 'The Set Piece Full Duo', 'Gift Set', '30ml Oil + 50ml Butter (Cedarwood & Black Pepper)', 'Complete formal clubhouse conditioning duo. Triggers Free Shipping.', 35, '/api/media/assets/the-set-piece.png', '["/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png","/api/media/assets/the-set-piece.png"]', 50, 0, 0, 0, 'Earthy sophisticated grooming. Includes The Set Piece 30ml oil and 50ml butter. Saves £5 off individual retail pricing.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (21, 'The Set Piece Full Duo', '30ml Oil + 50ml Butter (Cedarwood & Black Pepper)', 'Complete formal clubhouse conditioning duo. Triggers Free Shipping.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (22, 'the-gainline-full-size-duo', 'The Gainline Full Duo', 'Gift Set', '30ml Oil + 50ml Butter (Peppermint & Eucalyptus)', 'Cooling match day protection kit. Triggers Free Shipping.', 35, '/api/media/assets/The-gainline.png', '["/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png","/api/media/assets/The-gainline.png"]', 50, 0, 0, 0, 'Complete match day protection. Includes The Gainline 30ml oil and 50ml butter. Saves £5 off individual retail pricing.', 'See individual product descriptions for ingredients.', 'Apply the oil first for deep conditioning, followed by the butter for hold and protection.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (22, 'The Gainline Full Duo', '30ml Oil + 50ml Butter (Peppermint & Eucalyptus)', 'Cooling match day protection kit. Triggers Free Shipping.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (23, 'the-mini-grand-slam', 'The Mini Grand Slam', 'Gift Set', 'All 3 Minis: 3x Oils + 3x Butters (15ml)', 'The ultimate trial bundle. All 3 oils and all 3 butters in mini 15ml sizes. Triggers Free Shipping.', 49, '/api/media/assets/room.png', '["/api/media/assets/room.png","/api/media/assets/room.png","/api/media/assets/room.png"]', 50, 0, 0, 0, 'A clean sweep of the entire Clubhouse line. Features three 15ml mini oils and three 15ml mini butters. Individual mini retail value is £60.', 'See individual product descriptions for details.', 'Rotate between scents depending on the fixture requirements.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (23, 'The Mini Grand Slam', 'All 3 Minis: 3x Oils + 3x Butters (15ml)', 'The ultimate trial bundle. All 3 oils and all 3 butters in mini 15ml sizes. Triggers Free Shipping.', 'Gift Set');
+
+INSERT INTO products (id, slug, name, type, notes, desc, price, image, images, stock_quantity, isNew, isLimited, isSoldOut, details, ingredients, usage)
+VALUES (24, 'the-full-size-grand-slam', 'The Full Size Grand Slam', 'Gift Set', 'All 3 Full: 3x Oils (30ml) + 3x Butters (50ml)', 'The ultimate premium hero item. Complete full size catalog bundle. Triggers Free Shipping.', 95, '/api/media/assets/room.png', '["/api/media/assets/room.png","/api/media/assets/room.png","/api/media/assets/room.png"]', 50, 0, 0, 0, 'A premium hero gift. Includes all three 30ml beard oils and all three 50ml beard butters. Individual retail value is £120.', 'See individual product descriptions for details.', 'Complete apothecary rotation for the starting lineup.');
+
+INSERT INTO products_fts (id, name, notes, desc, type)
+VALUES (24, 'The Full Size Grand Slam', 'All 3 Full: 3x Oils (30ml) + 3x Butters (50ml)', 'The ultimate premium hero item. Complete full size catalog bundle. Triggers Free Shipping.', 'Gift Set');
 
 INSERT INTO posts (id, slug, title, date, category, excerpt, image, content)
 VALUES (1, 'post-match-recovery-ritual', 'The Post-Match Recovery: More Than Just a Shower', 'May 12, 2026', 'Rituals', 'The transition from the final whistle to the clubhouse pint is a sacred ritual. Here is how to master the recovery.', '/api/media/assets/room.png', '
