@@ -62,7 +62,7 @@ export default function Ethos() {
             </div>
             <div className="bg-white p-10 rounded-sm shadow-sm border border-zinc-100">
               <h3 className="font-serif text-2xl text-brand-black mb-4">The Tradition</h3>
-              <p className="text-sm">We take inspiration from vintage apothecary techniques and classic scents—cedarwood, bergamot, and black pepper—that stand the test of time.</p>
+              <p className="text-sm">We take inspiration from vintage apothecary techniques and classic scents—cedarwood, bergamot, and oakmoss—that stand the test of time.</p>
             </div>
           </div>
         </motion.div>

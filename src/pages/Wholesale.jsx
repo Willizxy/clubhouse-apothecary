@@ -147,7 +147,7 @@ ${formData.details}
                         },
                         {
                           name: "The Set Piece Beard Oil (Bulk)",
-                          desc: "Woody Cedarwood, Bergamot & Black Pepper essential oil blend.",
+                          desc: "Woody Cedarwood, Bergamot & Oakmoss essential oil blend.",
                           moq: "1 Litre"
                         },
                         {
